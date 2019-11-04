@@ -6,5 +6,5 @@ Functional Programming wiki
 
 **Proces**
 
-* [Week 1]()
-* [Week 2]()
+* [Week 1](https://github.com/qiubee/functional-programming/wiki/Week-1)
+* [Week 2](https://github.com/qiubee/functional-programming/wiki/Week-2)
