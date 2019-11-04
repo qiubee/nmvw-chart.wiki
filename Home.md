@@ -2,7 +2,7 @@ Functional Programming wiki
 
 # Inhoud
 
-**[Concept]()**
+**[Concept](https://github.com/qiubee/functional-programming/wiki/Concept)**
 
 **Proces**
 
