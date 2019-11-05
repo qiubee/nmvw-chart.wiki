@@ -37,3 +37,49 @@ d3.selectAll("p").style("color", function() {
     return "hsl(" + Math.random() * 360 + ",100%,50%)"
 });
 ```
+
+[(meer informatie over seleaanaanaancteren van elementen)](https://github.com/d3/d3-selection)
+
+## Dinsdag 5 november
+
+Ik heb de wiki aangemaakt in mijn repository. Daarin heb ik een inhoudspagina, procespagina en het conceptpagina aangemaakt. In de conceptpagina heb ik mijn concept beschreven en de schets die ik gister had gemaakt erin gezet. Verder heb ik in de readme mijn concept beschreven.
+
+Ik heb SPARQL queries gemaakt om data op te halen van de collectie. Ik stuitte daar op een paar problemen. Met het ophalen van het werelddeel kwamen er heel weinig resultaten naar boven. Ik had een regel ingevoerd dat het alle objecten bij elkaar optelt, maar dat aantal was verdacht laag. Het blijkt dat objecten onder de term van het werelddeel niet worden meegenomen in het totale aantal objecten. En ook bij de categorieen was er een probleem, namelijk dat er meerdere bewoordingen zijn per categorie en daardoor het aantal objecten over meerdere termen verdeeld zijn. Wat ik nu als oplossing heb bedacht is door per werelddeel een query op te stellen met daarin alle objecten verdeeld over de plaatsen. Dat in JavaScript per werelddeel bij elkaar toe te voegen. Daarna een andere query op te stellen waarbij per plaats en per categorie het aantal objecten wordt opgeteld en dan met JavaScript de categorieen met dezelfde naam maar anders geschreven, bijvoorbeeld met hoofdletter in het begin, per categorie bij elkaar op te tellen. Zo wil ik per werelddeel het aantal objecten hebben en per werelddeel de categorieen met de meeste objecten.
+
+Uiteindelijk wil ik deze query:
+
+```SPARQL
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT ?obj ?objLabel (COUNT(?obj) AS ?objCount) WHERE {
+  ?sub edm:isRelatedTo ?obj .
+  ?obj skos:prefLabel ?objLabel .
+} 
+GROUP BY ?obj ?objLabel 
+ORDER BY DESC(?objCount)
+```
+
+samenvoegen met:
+
+```SPARQL
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT ?placeName ?type (COUNT(?obj) AS ?objAmount)  WHERE {
+    # <hier de link uit thesaurus van werelddeel> 
+    skos:narrower* ?place .
+    ?obj dc:type ?type ;
+         dct:spatial ?place .
+    ?place skos:prefLabel ?placeName .
+}
+ORDER BY DESC(?objAmount)
+```
