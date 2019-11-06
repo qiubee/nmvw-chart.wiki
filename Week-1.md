@@ -89,3 +89,90 @@ ORDER BY DESC(?objAmount)
 ```
 
 Verder heb ik feedback gevraagd aan Rik Herder. Ik heb mijn concept aan Rik uitgelegd. Zijn feedback over het concept is dat het interactief of statisch kan zijn. Je kunt het interactief te maken door op de cirkeldiagrammen te drukken en dan maximaal in te zoomen op het land. Ook zei hij dat een top 3 van categorieën misschien te weinig is en het daarom beter zou zijn om een top 5 te maken. Hierdoor voorkom je dat de categorieën/objecten op elkaar lijken. Verder zou de grootte van de cirkeldiagram ook weg kunnen, maar de grootte laat ook zien hoeveel objecten er in de collectie zitten bij het continent.
+
+## Woensdag 6 november
+
+Aan het begin van de dag ben ik begonnen met het opschonen van de data uit de enqeute onder studenten. De data die ik wil opschonen is de lievelingskleur van studenten. Er zijn namelijk op verschillende manieren HEX codes geschreven: met hoofdletters, zonder hoofdletters, zonder een hash-teken of er is een woord geschreven om de lievelingskleur te beschrijven. Ik wil dit met een functie opschonen.
+
+Ik ben de hele dag bezig geweest met het opschonen van de data uit de enquete. Wat ik heb gedaan heb ik bijgehouden in [Proces data opschonen](#proces-data-opschonen)
+
+### Proces data opschonen - *Lievelingskleur*
+
+Hier staat beschreven wat ik heb gedaan om de data op te schonen.
+
+#### Proces opschonen
+
+Eerst heb ik de kolom gekopieerd en geplakt in de console. Daar wilde ik een string van maken door `""` om de data te zetten maar daar kreeg ik de volgende error: `SyntaxError: "" string literal contains an unescaped line break`. Om dit op te lossen heb ik het accent grave teken gebruikt om het om te zetten in een string en in een variabele `string` gezet. Daarna ben ik het gaan scheiden op de newline. Hier heb ik `.split` gebruikt. Dat deed ik zo:
+
+```javascript
+const arrayOfIndividualHexCodes = string.split("\n");
+```
+
+Hiermee kreeg ik een array met antwoorden. Met deze array ben ik begonnen met het schrijven van een functie om de data op te schonen. De functie heb ik *checkForCorrectHexCode* genoemd, omdat ik wil checken of het de correcte hex code heeft. Ik heb eerst een `for of` loop gemaakt om door de array te gaan.
+
+```javascript
+function checkForCorrectHexCode (arrayOfHexCodes) {
+    for (let hexCode of arrayOfHexCodes) {
+        console.log("reading array");
+        console.log("current item is: ", hexCode);
+    }
+}
+```
+
+Met `console.log` heb ik gekeken of het werkte. En het werkte! Daarna wilde ik weten of er een #-teken in de string zit. Dit deed ik door een `if` statement te schrijven.
+
+```javascript
+function checkForCorrectHexCode (arrayOfHexCodes) {
+    for (let hexCode of arrayOfHexCodes) {
+        if (hexCode.indexOf("#")) {
+            console.log(hexCode, " has an # character");
+        }
+    }
+}
+```
+
+Hiermee was iets mis. In plaats van de strings te tonen die een #-teken hadden, toonde het de strings die dat niet hadden. Ik heb gekeken wat het voor uitkomst geeft en het blijkt dat het de plaats van het #-teken geeft. `-1` als er geen #-teken in zit, en anders geeft het een cijfer boven 0 als het er wel in zit. Daarom heb ik de `if` statement verandert om de strings te krijgen die wel een #-teken hebben.
+
+```javascript
+function checkForCorrectHexCode (arrayOfHexCodes) {
+    for (let hexCode of arrayOfHexCodes) {
+        if (hexCode.indexOf("#") !== -1) {
+            console.log(hexCode, " has an # character");
+        }
+    }
+}
+```
+
+Nu het wel werkte, wilde ik weten of het #-teken ook het eerste karakter is van de string. Dit deed ik met een ander `if` statement.
+
+```javascript
+function checkForCorrectHexCode (arrayOfHexCodes) {
+    for (let hexCode of arrayOfHexCodes) {
+        if (hexCode.indexOf("#") !== -1) {
+            console.log(hexCode, " has an # character");
+            if (hexCode[0] === "#") {
+                console.log("Found # on first character");
+            }
+        }
+    }
+}
+```
+
+Ik wilde weten hoeveel van de antwoorden het waren van het geheel. Daarom heb ik twee variabelen toegevoegd die de antwoorden laat zien waarbij er een #-teken is en waarbij er in het begin een #-teken is.
+
+```javascript
+function checkForCorrectHexCode (arrayOfHexCodes) {
+    let totalInputs = arrayOfHexCodes.length - 1;
+    let amountOfAnswersWithHashSymbol = 0
+    let amountOfRightBeginCharacters = 0;
+    for (let hexCode of arrayOfHexCodes) {
+        if (hexCode.indexOf("#") !== -1) {
+            amountOfAnswersWithHashSymbol +=1;
+            if (hexCode[0] === "#") {
+                amountOfRightBeginCharacters += 1;
+            }
+        }
+    }
+    return "There are a total of " + totalInputs + " answers:\n" +  amountOfAnswersWithHashSymbol + " of them have a # character\n" + amountOfRightBeginCharacters + " of them begin with a # character";
+}
+```
