@@ -101,7 +101,7 @@ TODO voor Vrijdag:
 
 Aan het begin van de dag ben ik begonnen met het opschonen van de data uit de enqeute onder studenten. De data die ik wil opschonen is de lievelingskleur van studenten. Er zijn namelijk op verschillende manieren HEX codes geschreven: met hoofdletters, zonder hoofdletters, zonder een hash-teken of er is een woord geschreven om de lievelingskleur te beschrijven. Ik wil dit met een functie opschonen.
 
-Ik ben de hele dag bezig geweest met het opschonen van de data uit de enquete. Wat ik heb gedaan heb ik bijgehouden in [Proces data opschonen (deel 1)](#proces-data-opschonen-1).
+Ik ben de hele dag bezig geweest met het opschonen van de data uit de enquete. Wat ik heb gedaan heb ik bijgehouden in [Proces data opschonen (deel 1)](#proces-opschonen-1).
 
 ### Proces data opschonen - *Lievelingskleur* (deel 1)
 
@@ -260,7 +260,7 @@ function checkForCorrectHexCode(listOfHexCodes) {
 
 ## Donderdag 7 november
 
-Vandaag ben ik verder gegaan met de functie die de data van de hexcodes opschoond. Hoe ik verder ben gegaan is te zien in [Proces data opschonen (deel 2)](#proces-data-opschonen-2).
+Vandaag ben ik verder gegaan met de functie die de data van de hexcodes opschoond. Hoe ik verder ben gegaan is te zien in [Proces data opschonen (deel 2)](#proces-opschonen-2).
 
 ### Proces data opschonen - *Lievelingskleur* (deel 2)
 
