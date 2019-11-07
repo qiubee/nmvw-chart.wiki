@@ -280,7 +280,7 @@ Na de presentatie van gisteren over het opschonen van de SPARQL data zag ik dat 
 hexCode = hexCode.toUpperCase();
 ```
 
-Daarna zag ik dat sommige antwoorden geen hexcodes hadden maar woorden. Daarom wilde ik die eruit filteren. Om dat te doen heb ik het volgende if-statement gemaakt:
+Daarna zag ik dat sommige antwoorden geen hexcodes hadden maar woorden. Daarom wilde ik die eruit filteren. Ik ontdekte dat if-statements ook korter kan maken door *regular expressions* te gebruiken, ookwel *regex* genoemd. Met de `test()` methode kijkt het naar de expressie en geeft `true` of `false` terug. Zo heb ik het volgende if-statement gemaakt:
 
 ```javascript
 if (hexCode.indexOf("#") === -1 && /^[a-z]+$/i.test(hexCode) === true) {}
@@ -302,7 +302,7 @@ if (hexCode.indexOf("#") === -1 && /^[a-z]+$/i.test(hexCode) === true) {
 }
 ```
 
-Daarna zag ik dat je dit korter kan maken door *regular expressions* te gebruiken, ookwel *regex* genoemd. Ik heb het daarom omgeschreven:
+Maar omdat ik ontdekte dat je dit korter kan maken door *regular expressions* te gebruiken, heb het zo omgeschreven:
 
 ```javascript
 if (/BLAUW|BLUE/.test(hexCode)) {
@@ -316,7 +316,7 @@ if (/BLAUW|BLUE/.test(hexCode)) {
     }
 ```
 
-Omdat er veel spellingsfouten kunnen zijn, heb ik de *regex* complexer gemaakt om die ook om te vormen naar hexcodes:
+Omdat er veel kleine spellingsfouten kunnen voorkomen, heb ik de *regexs* complexer gemaakt om die ook om te kunnen vormen naar hexcodes:
 
 ```javascript
 if (/BL[AOU][AOU]W|BL(?=EU|UE)/.test(hexCode)) {
