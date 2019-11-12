@@ -1,3 +1,4 @@
+# Proces data opschonen 
 Hier staat beschreven van wat ik heb gedaan om de data van de antwoorden uit de studentenenquête de lievelingskleur van studenten op te schonen.
 
 ## Proces opschonen (deel 1)
@@ -305,3 +306,210 @@ function checkForCorrectHexCode(listOfHexCodes) {
     console.log("Old list:\n", listOfHexCodes, "\n\nNew list:\n", listOfCorrectCodes);
 }
 ```
+## Proces opschonen (deel 3)
+
+Vandaag heb ik de laatste wijzigingen gemaakt aan de functie om het compleet te maken.
+
+Omdat ik zag dat ik sommige delen van de code in de functie had staan, terwijl het ook in een eigen functie kan zijn, heb ik de code in functies gezet om de code overzichtelijker te maken. De volgende code heb ik in functies gezet:
+
+```javascript
+let newHexCode = "";
+    for (let i = 0; i < hexCode.length; i++) {
+       newHexCode = newHexCode + hexCode[i].repeat(2);
+    }
+hexCode = newHexCode;
+```
+
+In de bovenste code wordt er in een string gekeken en wordt elk karakter in de string verdubbeld.
+
+```javascript
+hexCode = "#" + newHexCode;
+```
+
+Deze code voegt een #-teken toe aan het begin van de string.
+
+Van de bovenste code heb ik deze functie gemaakt:
+
+```javascript
+function multiplyCharactersOfString(string, multiplyBy, start = 0, end = string.length) {
+        let newString = "";
+            for (start; start < end; start++) {
+                    newString = newString + string[start].repeat(multiplyBy);
+                }
+        return newString;
+    }
+```
+
+Hier kan een string, het aantal keer verdubbelen en een start- en eindwaarde worden meegegeven. In deze functie wordt er geloopt over de string die wordt meegegeven, daarna voegt het de verdubbelde karakters mee in een nieuwe string en wordt de nieuwe string teruggegeven.
+
+Deze versie werkte nog niet helemaal goed, omdat het niet de aangegeven karakters verdubbeld en de gehele string teruggeeft. Daarom heb ik de functie zo gemaakt dat als de startwaarde niet aan het begin van de string is het het originele karakter in de nieuwe string zet. Dit geldt ook voor de eindwaarde. Als de eindwaarde lager is dan de lengte van het karakter, het de karakters van het origineel toevoegt. Wat gelukt is, is om de string aan het eind compleet te maken, maar de karakters toevoegen aan het begin van de string is nog niet gelukt.
+
+Uiteindelijk is dit huidige versie van de functie:
+
+```javascript
+// Function that multiplies character(s) in string
+function multiplyCharactersInstring(string, multiplyBy, start = 0, end = string.length) {
+    if (start < end && multiplyBy >= 2) {
+        let newString = "";
+        // Loops over string and multiplies character
+        for (start; start < end; start++) {
+            newString = newString + string[start].repeat(multiplyBy);
+        }
+        if (end !== string.length) {
+            newString = newString + string.slice(end, string.length);
+        }
+        /*if (start > 1);  {
+            newString = string.slice(0, start) + newString;
+        }*/
+        return newString;
+    }
+    if (start === end) {
+        console.info("start (", start, ") and end (", end, ") can't be the same number");
+    }
+    if (multiplyBy <= 1) {
+        console.info("multiplier has to be higher than 2");
+    }
+};
+```
+
+Van de tweede code waar ik een #-teken toevoeg aan het begin van een string heb ik de volgende functie geschreven:
+
+```javascript
+function addHash(string) {
+    string = "#" + string;
+    return string;
+}
+```
+
+Door deze twee functies ziet mijn hele functie er zo uit:
+
+```javascript
+function checkForCorrectHexCode(listOfHexCodes) {
+    let listOfCorrectCodes = [];
+    for (let hexCode of listOfHexCodes) {
+        hexCode = hexCode.trim().toUpperCase();
+        if (hexCode === "") {
+            listOfCorrectCodes.push(hexCode);
+        } else if (/^#[A-F0-9]/.test(hexCode) && hexCode.length === 4 || hexCode.length === 7) {
+            if (hexCode.length === 7) {
+                listOfCorrectCodes.push(hexCode);
+            }
+            if (hexCode.length === 4) {
+                hexCode = addHash(multiplyCharactersOfString(hexCode, 2, 1));
+                listOfCorrectCodes.push(hexCode);
+            }
+        } else if (hexCode.indexOf("#") === -1 && /[^G-Z]/.test(hexCode) && hexCode.length === 6) {
+            hexCode = addHash(hexCode);
+            listOfCorrectCodes.push(hexCode);
+        } else if (hexCode.indexOf("#") === -1 && hexCode.length === 3) {
+            hexCode = addHash(multiplyCharactersOfString(hexCode, 2));
+            listOfCorrectCodes.push(hexCode);
+        } else if (hexCode.indexOf("#") === -1 && /^[a-z\s]+$/i.test(hexCode) === true) {
+            if (/BL[AOU][AOU]W|BL(?=EU|UE)/.test(hexCode)) {
+                hexCode = "#0000FF";
+                listOfCorrectCodes.push(hexCode);
+            } else if (/RO{1,5}D|RE{1,5}D$/.test(hexCode)) {
+                hexCode = "#FF0000";
+                listOfCorrectCodes.push(hexCode);
+            } else if (/GE{1,5}L|YEL{1,4}O{1,4}W$/.test(hexCode)) {
+                hexCode = "#FFFF00";
+                listOfCorrectCodes.push(hexCode);
+            } else if (/GR?(IJ|EI|JI)S$|GRE{1,4}Y$/.test(hexCode)) {
+                hexCode = "#808080";
+                listOfCorrectCodes.push(hexCode);
+            } else {
+                hexCode = "";
+                listOfCorrectCodes.push(hexCode);
+            }
+        } else {
+            hexCode = "";
+            listOfCorrectCodes.push(hexCode);
+        }
+    }
+    function addHash(string) {
+        string = "#" + string;
+        return string;
+    }
+    function multiplyCharactersOfString(string, multiplyBy, start = 0, end = string.length) {
+        let newString = "";
+            for (start; start < end; start++) {
+                    newString = newString + string[start].repeat(multiplyBy);
+                }
+        return newString;
+    }
+    return listOfCorrectCodes;
+}
+```
+
+Ik zag dat ik bij elk antwoord alleen aan beide einde de spaties weghaalde met `trim()` en niet daartussen. Daarom heb ik `replace()` gebruikt om de spaties weg te halen. Dit deed ik zo: `replace(" ", "")`. Omdat ik vond dat de namen die ik gebruikte voor het loopen over de lijst met antwoorden te lang vond, heb ik nieuwe namen erin gezet. Evenals de naam van de functie en de nieuwe lijst waar de juiste codes in komen. Ook heb ik opnieuw de antwoorden die ik eruit kreeg getest en daar de regular expressions gewijzigd om de goede antwoorden in de lijst te zetten. Na al deze wijzigingen is dit de uiteindelijke functie:
+
+```javascript
+function makeCorrectHexCodes(list) {
+    let newList = [];
+    for (let item of list) {
+        item = item.trim().toUpperCase().replace(" ", "");
+        if (item === "") {
+            newList.push(item);
+        } else if (/^#[A-F0-9]/.test(item) && item.length === 4 || item.length === 7) {
+            if (item.length === 7) {
+                newList.push(item);
+            }
+            if (item.length === 4) {
+                item = addHash(multiplyCharactersOfString(item, 2, 1));
+                newList.push(item);
+            }
+        } else if (item.indexOf("#") === -1 && /[^G-Z]/.test(item) && item.length === 6) {
+            item = addHash(item);
+            newList.push(item);
+        } else if (item.indexOf("#") === -1 && item.length === 3) {
+            item = addHash(multiplyCharactersOfString(item, 2));
+            newList.push(item);
+        } else if (item.indexOf("#") === -1 && /^[a-z]+$/i.test(item) === true) {
+            if (/BL[AOU][AOU]W|BL(?=EU|UE)/.test(item)) {
+                item = "#0000FF";
+                newList.push(item);
+            } else if (/RO{1,5}D|RE{1,5}D$/.test(item)) {
+                item = "#FF0000";
+                newList.push(item);
+            } else if (/GE{1,5}L|YEL{1,4}O{1,4}W$/.test(item)) {
+                item = "#FFFF00";
+                newList.push(item);
+            } else if (/GR?(IJ|EI|JI)?(S|Z)|GR?E{1,4}Y$/.test(item)) {
+                item = "#808080";
+                newList.push(item);
+            } else if (/WI{1,4}T|W[H]I{1,4}TE?/.test(item)) {
+                item = "#FFFFFF";
+                newList.push(item);
+            } else if (/ZWA?RT|BLA?C?K$/.test(item)) {
+                item = "#000000";
+                newList.push(item);
+            } else {
+                item = "";
+                newList.push(item);
+            }
+        } else {
+            item = "";
+            newList.push(item);
+        }
+    }
+    function addHash(string) {
+        string = "#" + string;
+        return string;
+    }
+    function multiplyCharactersOfString(string, multiplyBy, start = 0, end = string.length) {
+        let newString = "";
+            for (start; start < end; start++) {
+                    newString = newString + string[start].repeat(multiplyBy);
+                }
+        return newString;
+    }
+    return newList;
+}
+```
+
+Deze nieuwe functie heb ik in het bestand [clean-hex-data.js](https://github.com/qiubee/functional-programming/blob/master/clean-hex-data.js) gezet. Ook heb ik een nieuwe modules map aangemaakt en de functie die het aantal karakters in een string verdubbeld in het bestand [multiply-characters-in-string.js](https://github.com/qiubee/functional-programming/blob/master/modules/multiply-characters-in-string.js) gezet.
+
+## Geschreven functies
+
+* [clean-hex-data.js](https://github.com/qiubee/functional-programming/blob/master/clean-hex-data.js)
+* [multiply-characters-in-string.js](https://github.com/qiubee/functional-programming/blob/master/modules/multiply-characters-in-string.js)
