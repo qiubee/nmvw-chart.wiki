@@ -88,13 +88,6 @@ ORDER BY DESC(?objAmount)
 
 Verder heb ik feedback gevraagd aan Rik Herder. Ik heb mijn concept aan Rik uitgelegd. Zijn feedback over het concept is dat het interactief of statisch kan zijn. Je kunt het interactief te maken door op de cirkeldiagrammen te drukken en dan maximaal in te zoomen op het land. Ook zei hij dat een top 3 van categorieën misschien te weinig is en het daarom beter zou zijn om een top 5 te maken. Hierdoor voorkom je dat de categorieën/objecten op elkaar lijken. Verder zou de grootte van de cirkeldiagram ook weg kunnen, maar de grootte laat ook zien hoeveel objecten er in de collectie zitten bij het continent.
 
-TODO voor Vrijdag:
-
-* Survey gebruiken van studenten en daarvan data opschonen voor data cleaning patroon
-* SPARQL query testen beschrijven
-* Beschrijven code experimenten
-* Reflectie (eigen uitleg) functional programming schrijven
-
 ## Woensdag 6 november
 
 Aan het begin van de dag ben ik begonnen met het opschonen van de data uit de enqeute onder studenten. De data die ik wil opschonen is de lievelingskleur van studenten. Er zijn namelijk op verschillende manieren HEX codes geschreven: met hoofdletters, zonder hoofdletters, zonder een hash-teken of er is een woord geschreven om de lievelingskleur te beschrijven. Ik wil dit met een functie opschonen.
