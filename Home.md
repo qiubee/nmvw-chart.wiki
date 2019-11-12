@@ -1,5 +1,3 @@
-Functional Programming wiki
-
 # Inhoud
 
 **[Concept](https://github.com/qiubee/functional-programming/wiki/Concept)**
@@ -8,5 +6,7 @@ Functional Programming wiki
 
 * [Week 1](https://github.com/qiubee/functional-programming/wiki/Week-1)
 * [Week 2](https://github.com/qiubee/functional-programming/wiki/Week-2)
+
+**[Proces data opschonen](https://github.com/qiubee/functional-programming/wiki/Proces-data-opschonen-(studentenenqu%C3%AAte))**
 
 **[Reflectie Functional Programming](https://github.com/qiubee/functional-programming/wiki/Reflectie-Functional-Programming)**
