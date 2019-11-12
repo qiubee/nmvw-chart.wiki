@@ -28,8 +28,6 @@ Ook kun je één element selecteren.
 d3.select("body").style("background-color", "black");
 ```
 
-[(meer informatie over selecteren van elementen)](https://github.com/d3/d3-selection)
-
 #### Dynamische eigenschappen
 
 Stijl, attributen en andere eigenschappen kunnen worden gespecificeerd als functies van data in D3. Dit betekent dat je met functies stijlen, attributen en andere eigenschappen kan veranderen. Een voorbeeld dat ze laten zien is hoe je de kleur van de tekst willekeurig kan veranderen.
