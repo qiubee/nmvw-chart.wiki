@@ -40,7 +40,7 @@ d3.selectAll("p").style("color", function() {
 });
 ```
 
-[(meer informatie over seleaanaanaancteren van elementen)](https://github.com/d3/d3-selection)
+[(meer informatie over selecteren van elementen)](https://github.com/d3/d3-selection)
 
 ## Dinsdag 5 november
 
