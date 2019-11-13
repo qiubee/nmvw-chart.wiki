@@ -16,3 +16,64 @@ fetch(data.url + "?query=" + encodeURIComponent(data.query) + "&format=json")
 ```
 
 Ik heb een object `data` aangemaakt met daarin alle benodigdheden om data op te halen. Ik heb daarin de url van de API, mijn geschreven SPARQL query en de links naar de thesaurus van continenten. Ik wil de continenten ophalen uit de database door ze in de query te zetten.
+
+## Woensdag 13 november
+
+Ik ben verder gegaan met het ophalen van de data en omvormen naar data die d3 kan begrijpen. Ik heb de `fetch()` functie uitgebreid. Ik kreeg eerst een json-object met een header en daarin genest de results en bindings. Ik wilde alleen de resultaten hebben dus heb ik de volgende code gebruikt om dat te krijgen:
+
+```javascript
+.then(json => json.results.bindings)
+```
+
+Hier maak ik van json een json met alleen de data daarin.
+
+Daarna zag ik in de json bij de waarden labels staan van de SPARQL query. Ik wilde die veranderen naar korte namen en in een andere array zetten. Dat deed ik met de `.map` methode. Ik zag op de [MDN pagina van de map methode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) hoe je dat kon doen. Ik heb toen de volgende code geschreven:
+
+```javascript
+.then(data => data.map(item => { // maakt nieuwe array met juiste label voor de waarden
+        let cleanData = {};
+        cleanData.amount = Number(item.objCount.value);
+        cleanData.category = item.type.value;
+        cleanData.place = item.placeName.value;
+        return cleanData;
+    })
+)
+```
+
+Hiermee kreeg ik een array van objecten met de plaatsnaam, de categorie en het aantal objecten gevonden uit de plaats. Dit is de code die de data ophaalt en omzet in een nieuwe array:
+
+```javascript
+fetch(nmvw.apiURL + "?query=" + encodeURIComponent(nmvw.apiQuery) + "&format=json") //
+    .then(response => response.json()) // zet data om in JSON formaat
+    .then(json => json.results.bindings) // zet JSON om in de waarden van de resultaten
+    .then(data => data.map(item => { // maakt nieuwe array met juiste label voor de waarden
+        let cleanData = {};
+        cleanData.amount = Number(item.objCount.value);
+        cleanData.category = item.type.value;
+        cleanData.place = item.placeName.value;
+        return cleanData;
+    }))
+    .catch(error => console.error(error));
+```
+
+Met het schrijven van deze code had ik veel problemen met de syntax. Ik zag in de tutorial van gisteren dat je een fetch functie ook kan schrijven met async await. Daarom heb ik de fetch functie omgezet naar een async functie. Daarmee kreeg ik de volgende code:
+
+```javascript
+async function getData(url, query) {
+    const response = await fetch(url+ "?query=" + encodeURIComponent(query) + "&format=json");
+    const json = await response.json();
+    const data = await json.results.bindings;
+    const normalizedData = await data.map(item => {
+        let newArr = {};
+        newArr.amount = Number(item.objCount.value);
+        newArr.category = item.type.value;
+        newArr.place = item.placeName.value;
+        return newArr;
+    });
+    console.log(json);
+}
+```
+
+Door dit te doen werd het voor mij makkelijker om te lezen wat er gebeurde. Ik ga dus hiermee verder voor het opschonen van de data.
+
+Verder heb ik de repo van Deiver ([Loquino](https://github.com/loquino)) gereviewd. En als laatst vandaag heb ik een github-pages branch aangemaakt die de app live zal laten zien, heb ik alles gepusht naar de repo en heb ik de readme geupdate.
