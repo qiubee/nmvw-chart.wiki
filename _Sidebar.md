@@ -1,6 +1,6 @@
 **[Wiki](https://github.com/qiubee/functional-programming/wiki)**
 
-:small_orange_diamond::small_orange_diamond::small_orange_diamond:
+:small_orange_diamond:
 
 **[Concept](https://github.com/qiubee/functional-programming/wiki/Concept)**
 
