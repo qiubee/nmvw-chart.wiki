@@ -13,6 +13,6 @@ Dit is de wiki met daarin het proces van het ontwikkelen van de datavisualisatie
 * **Data opschonen**
    * [Studentenenquête](https://github.com/qiubee/functional-programming/wiki/Proces-data-opschonen-(studentenenqu%C3%AAte))
 
-* **[Functional Programming](https://github.com/qiubee/functional-programming/wiki/Reflectie-Functional-Programming)**
+* **[Functional Programming](https://github.com/qiubee/functional-programming/wiki/Functional-Programming)**
 
 * **[Hoe werkt D3?](https://github.com/qiubee/functional-programming/wiki/Hoe-werkt-D3%3F)**
