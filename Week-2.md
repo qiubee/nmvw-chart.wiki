@@ -77,3 +77,9 @@ async function getData(url, query) {
 Door dit te doen werd het voor mij makkelijker om te lezen wat er gebeurde. Ik ga dus hiermee verder voor het opschonen van de data.
 
 Verder heb ik de repo van Deiver ([Loquino](https://github.com/loquino)) gereviewd. En als laatst vandaag heb ik een github-pages branch aangemaakt die de app live zal laten zien, heb ik alles gepusht naar de repo en heb ik de readme geupdate.
+
+## Donderdag 14 november
+
+Ik ben begonnen met het importeren van d3 in het javascript bestand. Ik heb het geprobeerd te importeren maar ik kreeg telkens errors. Ik ben daarom gaan werken zonder server en heb een speciale map aangemaakt waar ik html, css en javascript in zet. In de html zet ik dan een d3 script die opgehaald wordt van d3.org.
+
+Daarna wilde ik de data die ik binnen heb gekregen met de async fetch functie op een kaart neerzetten met d3. Ik ben begonnen om met d3 een map te maken en de data erin te krijgen. Omdat ik d3 niet echt begreep heb ik een [artikel](https://www.tutorialspoint.com/d3js/index.htm) gevonden waar d3 goed wordt uitgelegd. Die heb ik in mijn eigen woorden opgeschreven, zodat ik er later in kan kijken als ik iets niet begrijp. Ik heb daarna alles naar de repo gepusht en de wiki geupdate.
