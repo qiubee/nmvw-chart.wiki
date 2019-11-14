@@ -1,0 +1,15 @@
+**[Wiki](https://github.com/qiubee/functional-programming/wiki)**
+
+***
+
+**Proces**
+   * [Week 1]()
+   * [Week 2]()
+
+**Data opschonen**
+   * [Studentenenquête](https://github.com/qiubee/functional-programming/wiki/Proces-data-opschonen-(studentenenqu%C3%AAte))
+
+**[Functional Programming](https://github.com/qiubee/functional-programming/wiki/Reflectie-Functional-Programming)**
+
+**[Hoe werkt D3?](https://github.com/qiubee/functional-programming/wiki/Hoe-werkt-D3%3F)**
+
