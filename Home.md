@@ -9,4 +9,6 @@
 
 **[Proces data opschonen](https://github.com/qiubee/functional-programming/wiki/Proces-data-opschonen-(studentenenqu%C3%AAte))**
 
-**[Reflectie Functional Programming](https://github.com/qiubee/functional-programming/wiki/Reflectie-Functional-Programming)**
+**[Functional Programming](https://github.com/qiubee/functional-programming/wiki/Reflectie-Functional-Programming)**
+
+**[Hoe werkt D3?]()**
