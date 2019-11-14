@@ -1,4 +1,8 @@
-# Inhoud
+# Wiki
+
+Dit is de wiki met daarin het proces van het ontwikkelen van de datavisualisatie, het concept van de visualisatie beschreven, het proces van het maken van een functioneel patroon die data opschoond van de studentenenqu%C3%AAte en de data uit de collectie van het NMVW, een uitleg van functioneel programmeren en een uitleg hoe D3 werkt.
+
+## Inhoud
 
 **[Concept](https://github.com/qiubee/functional-programming/wiki/Concept)**
 
