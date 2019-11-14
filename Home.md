@@ -11,4 +11,4 @@
 
 **[Functional Programming](https://github.com/qiubee/functional-programming/wiki/Reflectie-Functional-Programming)**
 
-**[Hoe werkt D3?]()**
+**[Hoe werkt D3?](https://github.com/qiubee/functional-programming/wiki/Hoe-werkt-D3%3F)**
