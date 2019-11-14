@@ -10,7 +10,7 @@ Dit is de wiki met daarin het proces van het ontwikkelen van de datavisualisatie
    * [Week 1](https://github.com/qiubee/functional-programming/wiki/Week-1)
    * [Week 2](https://github.com/qiubee/functional-programming/wiki/Week-2)
 
-* **Proces data opschonen**
+* **Data opschonen**
    * [Studentenenquête](https://github.com/qiubee/functional-programming/wiki/Proces-data-opschonen-(studentenenqu%C3%AAte))
 
 * **[Functional Programming](https://github.com/qiubee/functional-programming/wiki/Reflectie-Functional-Programming)**
