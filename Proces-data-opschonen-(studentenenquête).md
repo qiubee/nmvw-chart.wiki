@@ -154,7 +154,7 @@ function checkForCorrectHexCode(listOfHexCodes) {
 
 ## Proces opschonen (deel 2)
 
-Na weer naar de data te hebben gekeken, zag ik dat er spaties zijn gebruikt in de antwoorden. Om dat weg te halen gebruikte ik de methode `trim()`. Die methode haalt alle spaties in een string weg.
+Na weer naar de data te hebben gekeken, zag ik dat er spaties zijn gebruikt in de antwoorden. Om dat weg te halen gebruikte ik de methode `trim()`. Die methode haalt alle spaties in een string aan het begin en eind weg.
 
 ```javascript
 hexCode = hexCode.trim();
