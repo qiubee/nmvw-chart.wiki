@@ -15,4 +15,46 @@ async function getData(url, query) {
 }
 ```
 
-Daarna wil ik de data filteren, zodat ik alleen de data heb die ik wil gebruiken. Dit heb ik gedaan door 
+Daarna wil ik de data transformeren, zodat ik alleen de data heb die ik wil gebruiken voor de visualisatie. Dit heb ik gedaan door een functie te schrijven die andere functies aanroept. 
+
+De eerste functie die het aanroept is de filterData functie. Deze functie maakt een nieuw object van de data die als parameter meegegeven wordt. Het kijkt of er in de data het volgende in de data voorkomt:
+ * Naam van continent
+ * Naam van land
+ * coordinaten
+ * categorie
+ * Aantal objecten
+
+Dit doe ik door de `hasOwnProperty` methode te gebruiken. Die kijkt of er een meegegeven naam voorkomt in het object. Dit is een voorbeeld of er een continent in de data voorkomt: 
+```
+if (item.hasOwnProperty("continent") === true) {
+            filtered.continent = item.continent.value;
+        }
+```
+Als het voorkomt, voegt het de waarde toe aan het nieuwe object. Deze nieuwe objecten zullen als een nieuw geheel object worden teruggeven. Hiermee blijft er een object over die alleen de data heeft die relevant is. De uiteindelijke functie is zo geworden:
+```
+function filterData(data) {
+    data = data.map(item => {
+        let filtered = {};
+        if (item.hasOwnProperty("continent") === true) {
+            filtered.continent = item.continent.value;
+        }
+        if (item.hasOwnProperty("countryName") === true) {
+            filtered.country = item.countryName.value;
+        }
+        if (item.hasOwnProperty("lat") === true) {
+            filtered.lat = Number(item.lat.value);
+        }
+        if (item.hasOwnProperty("long") === true) {
+            filtered.long = Number(item.long.value);
+        }
+        if (item.hasOwnProperty("category") === true) {
+            filtered.category = item.category.value;
+        }
+        if (item.hasOwnProperty("objCount") === true) {
+            filtered.objects = Number(item.objCount.value);
+        }
+        return filtered;
+    });
+    return data;
+}
+```
