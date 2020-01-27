@@ -58,3 +58,19 @@ function filterData(data) {
     return data;
 }
 ```
+
+Na de gefilterde data te hebben, waren de namen van de landen nog in het Engels. Die wilde ik vertalen naar het Nederlands en daarvoor had ik al een module geschreven en die heb ik gebruikt om dat om te zetten. Daarna wilde ik de data groeperen per continent en per categorie. Dit heb ik gedaan door een groepeer-functie te schrijven.
+
+In de groepeer-functie maak ik gebruik van `d3.nest()`. Door een `key()` methode te gebruiken, kun je bepalen waarop je de data wil groeperen. Ik heb dit eerst gedaan voor de continenten en daarna voor de landen. Dit door in de anonieme functie in de `key()` methode de key te bepalen. De uitendelijke code van de groepering is als volgt tot stand gekomen:
+```
+data = d3.nest()
+        // groepeer per continent
+        .key(function (d) {
+            return d.continent; 
+        })
+        // groepeer per land
+        .key(function (d) {
+            return d.country;
+        })
+        .entries(data);
+```
