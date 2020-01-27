@@ -1,5 +1,7 @@
 **[Wiki](https://github.com/qiubee/functional-programming/wiki)**
 
+**[Beoordeling](https://github.com/qiubee/functional-programming/wiki/Beoordeling)**
+
 :small_orange_diamond:
 
 **[Concept](https://github.com/qiubee/functional-programming/wiki/Concept)**
