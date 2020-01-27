@@ -11,6 +11,7 @@ Dit is de wiki van functional programming. Hierin staat het proces van het ontwi
 * **Proces**
    * [Week 1](https://github.com/qiubee/functional-programming/wiki/Week-1)
    * [Week 2](https://github.com/qiubee/functional-programming/wiki/Week-2)
+   * [Herkansing](https://github.com/qiubee/functional-programming/wiki/Proces-Herkansing)
 
 * **Data opschonen**
    * [Collectie NMVW](https://github.com/qiubee/functional-programming/wiki/Proces-data-opschonen-(collectie-NMWV))
