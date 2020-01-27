@@ -1,6 +1,6 @@
 **[Wiki](https://github.com/qiubee/functional-programming/wiki)**
 
-**[Beoordeling](https://github.com/qiubee/functional-programming/wiki/Beoordeling)**
+[Beoordeling](https://github.com/qiubee/functional-programming/wiki/Beoordeling)
 
 :small_orange_diamond:
 
