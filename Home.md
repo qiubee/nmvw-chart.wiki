@@ -11,6 +11,7 @@ Dit is de wiki van functional programming. Hierin staat het proces van het ontwi
    * [Week 2](https://github.com/qiubee/functional-programming/wiki/Week-2)
 
 * **Data opschonen**
+   * [Collectie NMVW]
    * [Studentenenquête](https://github.com/qiubee/functional-programming/wiki/Proces-data-opschonen-(studentenenqu%C3%AAte))
 
 * **[Functional Programming](https://github.com/qiubee/functional-programming/wiki/Functional-Programming)**
