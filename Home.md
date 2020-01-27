@@ -17,3 +17,5 @@ Dit is de wiki van functional programming. Hierin staat het proces van het ontwi
 * **[Functional Programming](https://github.com/qiubee/functional-programming/wiki/Functional-Programming)**
 
 * **[Hoe werkt D3?](https://github.com/qiubee/functional-programming/wiki/Hoe-werkt-D3%3F)**
+
+**[Vorige beoordeling]()**
