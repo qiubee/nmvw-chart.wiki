@@ -1,5 +1,7 @@
 # D3 [*](https://www.tutorialspoint.com/d3js/index.htm)
 
+Met d3 is het mogelijk om elementen te maken en attributen door te geven met de data die meegegeven worden. Om bijvoorbeeld een visualisatie te maken is het maken van een svg-element het beste. Hiermee kun je namelijk complexe vormen maken en de data toevoegen door waarden mee te geven aan attributen, zoals de positie, de grootte en de vorm. Ook kun je met d3 interactie toevoegen. Dit werkt hetzelfde als een eventListener, maar in d3 kun je de data meegeven en daarmee interacties/transities maken.
+
 ## Selecties
 
 ### Element uit DOM selecteren
