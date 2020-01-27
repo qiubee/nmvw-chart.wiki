@@ -2,7 +2,7 @@
 
 Dit is de wiki van functional programming. Hierin staat het proces van het ontwikkelen van de datavisualisatie, het concept van de visualisatie, het proces van het maken van een functioneel patroon die data opschoond van een enquête en data opschoond die opgehaald is uit de collectie van het NMVW, een uitleg van functioneel programmeren en een uitleg hoe D3 werkt.
 
-**[Vorige beoordeling]()**
+**[Vorige beoordeling](https://github.com/qiubee/functional-programming/wiki/Beoordeling)**
 
 ## Inhoud
 
