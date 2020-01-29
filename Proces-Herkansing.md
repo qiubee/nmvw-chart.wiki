@@ -153,4 +153,4 @@ Ik wilde eigenlijk alle continenten laten zien, en ik wist dat het mogelijk was 
 
 ## Interactie
 
-Toen ik de visualisatie had gemaakt had ik alleen
+Toen ik de visualisatie had gemaakt had ik alleen nog een statische visualisatie van het continent Azië (de tweede statische visualisatie).
