@@ -299,3 +299,31 @@ data.forEach(function (continent) {
 ```
 
 #### Totaal objecten per continent
+
+Nu ik voor alle landen het totaal heb berekend, kan ik nu ook het totaal objecten van het continent berekenen. Ik doe hiervoor hetzelfde als bij het berekenen van het toaal van de landen maar dan met een `for of` loop minder.
+```
+data.forEach(function (continent) {
+        let objects = 0;
+        for (let country of continent.values) {
+            objects += country.objects;
+        }
+        continent.objects = objects;
+    });
+```
+
+#### Totaal objecten per categorie per continent
+
+Als laatst wilde ik het totaal aantal objecten per categorie per continent. Dit heb ik gedaan door dezelfde manier te gebruiken als bij het optellen van objecten van de landen. Alleen heb ik dit keer niet geloopt over de waarden van het continent maar over de gegroepeerde categorieen. Bij elke categorie heb ik geloopt over de waarden en heb ik bij de categorie weer een nieuwe key "objects" toegevoegt met daarbij het totaal aantal opgetelde objecten. Hieruit is de volgende code uitgekomen:
+```
+data.forEach(function (continent) {
+        for (let category of continent.categories) {
+            let objects = 0;
+            for (let info of category.values) {
+                objects += info.objects;
+            }
+            category.objects = objects;
+        }
+    });
+```
+
+Na alle berekeningen te hebben uitgevoerd word de data teruggegeven als de functie wordt aangeroepen.
