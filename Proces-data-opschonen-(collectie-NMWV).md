@@ -243,3 +243,53 @@ function groupData(data) {
 ```
 
 ### Berekeningen maken
+
+Om te kunnen visualiseren hoeveel objecten er in elke categorie zit, moest ik berekenen hoeveel objecten er waren. Hiervoor heb ik een calculateData-functie gemaakt.
+
+Eerst ben ik makkelijk begonnen. Ik wilde eerst het aantal landen per continent hebben, omdat het aantal landen per continent behoorlijk verschilt. Ik heb de `forEach` methode gebruikt om elk continent het aantal landen te berekenen. Ik heb een nieuwe key "countries" aangemaakt en omdat ik alle landen al had gegroepeerd kon ik de lengte van de array pakken en die als waarde meegeven.
+```
+ data.forEach(function (continent) {
+        continent.countries = continent.values.length;
+    });
+```
+
+Toen wilde ik weten hoeveel objecten er in elk land zijn gevonden. Dit heb ik weer gedaan met `forEach`.
+```
+data.forEach(function (continent) {
+    });
+```
+
+Daarna heb ik twee `for of` loops gebruikt om te loopen over elk land en over elke categorie van de gegroepeerde categorieen.
+```
+data.forEach(function (continent) {
+        for (let country of continent.values) {
+            for (let info of country.values) {
+            }
+        }
+    });
+```
+
+Daarna moest ik iets verzinnen om het aantal bij elkaar op te tellen. Ik heb uiteindelijk bedacht om een variabele aan te maken waar ik telkens het aantal objecten aan toevoeg.
+```
+data.forEach(function (continent) {
+        for (let country of continent.values) {
+            let objects = 0;
+            for (let info of country.values) {
+                objects += info.objects;
+            }
+        }
+    });
+```
+
+Als laatst voeg ik het totale aantal toe aan elk land door een nieuwe key aan te maken en het totaal objecten eraan mee te geven.
+```
+data.forEach(function (continent) {
+        for (let country of continent.values) {
+            let objects = 0;
+            for (let info of country.values) {
+                objects += info.objects;
+            }
+            country.objects = objects;
+        }
+    });
+```
