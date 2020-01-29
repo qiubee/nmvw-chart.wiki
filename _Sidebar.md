@@ -1,4 +1,4 @@
-**[Wiki](https://github.com/qiubee/functional-programming/wiki)**
+# [Wiki](https://github.com/qiubee/functional-programming/wiki)
 
 [Beoordeling](https://github.com/qiubee/functional-programming/wiki/Beoordeling)
 
