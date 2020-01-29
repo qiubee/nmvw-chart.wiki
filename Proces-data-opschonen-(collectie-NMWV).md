@@ -326,4 +326,48 @@ data.forEach(function (continent) {
     });
 ```
 
-Na alle berekeningen te hebben uitgevoerd word de data teruggegeven als de functie wordt aangeroepen.
+#### Complete functie 
+
+Na alle berekeningen te hebben uitgevoerd word de data teruggegeven als de functie wordt aangeroepen. Uiteindelijk is dit de complete functie:
+```
+function calculateData(data) {
+
+    // tel alle landen van continent
+    data.forEach(function (continent) {
+        continent.countries = continent.values.length;
+    });
+
+    // tel alle objecten van land
+    data.forEach(function (continent) {
+        for (let country of continent.values) {
+            let objects = 0;
+            for (let info of country.values) {
+                objects += info.objects;
+            }
+            country.objects = objects;
+        }
+    });
+
+    // tel alle objecten van continent
+    data.forEach(function (continent) {
+        let objects = 0;
+        for (let country of continent.values) {
+            objects += country.objects;
+        }
+        continent.objects = objects;
+    });
+
+    // tel alle objecten per categorie van continent
+    data.forEach(function (continent) {
+        for (let category of continent.categories) {
+            let objects = 0;
+            for (let info of category.values) {
+                objects += info.objects;
+            }
+            category.objects = objects;
+        }
+    });
+
+    return data;
+}
+```
