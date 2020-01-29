@@ -77,4 +77,11 @@ svg.selectAll("circles")
         .attr("stroke", "black");
 ```
 
+De grafiek kwam er zo uit:
+![Website met eerste statische visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/static-lollipop-chart.png)
+
+Alleen het totaal objecten per continent werd met elkaar vergeleken, terwijl ik de categorieen van een continent wilde laten zien.
+
 ## Interactie
+
+Toen ik de visualisatie had gemaakt had ik alleen
