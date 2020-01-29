@@ -139,7 +139,7 @@ function plotData(data) {
 ```
 
 De grafiek kwam er zo uit te zien:
-![Website met eerste statische visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/static-lollipop-chart.png)
+![Website met eerste statische visualisatie](https://github.com/qiubee/functional-programming/blob/master/images/static-lollipop-chart.png)
 
 Alleen het totaal objecten per continent werd met elkaar vergeleken, terwijl ik de categorieën van een continent wilde laten zien. Ik heb daarom de data verandert, zodat het alleen de categorieen krijgt. Dit heb ik bovenaan de functie toegevoegd:
 ```
@@ -147,7 +147,7 @@ data = data[0].categories;
 ```
 
 Toen waren de continenten weg en werden de categorieën getoond:
-![Website met tweede statische visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/static-lollipop-chart%20(2).png)
+![Website met tweede statische visualisatie](https://github.com/qiubee/functional-programming/blob/master/images/static-lollipop-chart%20(2).png)
 
 Ik wilde eigenlijk alle continenten laten zien, en ik wist dat het mogelijk was om met een dropdown menu de data te filteren door dit voorbeeld: https://vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138. Ik ben dus daarna interactie gaan toevoegen, zodat alle continenten te zien waren. Hoe ik dat heb gedaan en hoe ik de visualisatie compleet heb gemaakt is te zien in [**Interactie**](https://github.com/qiubee/functional-programming/wiki/Proces-Herkansing/#interactie).
 
