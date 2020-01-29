@@ -81,3 +81,165 @@ data = d3.nest()
         })
         .entries(data);
 ```
+
+Hiermee heb ik alle informatie per continent en daarbinnen alle informatie per land. Om ook alle categorieen per land te krijgen, ben ik over alle objecten gegaan met de `forEach` methode in elk continent. 
+```
+data.forEach(function (continent) {
+    });
+```
+
+Daarna heb ik een `for` loop gedaan voor alle waarden en heb ik een lege array gemaakt waarin alle categorieen in komen. 
+```
+data.forEach(function (continent) {
+        for (let country of continent.values) {
+            let listOfCategories = [];;
+        }
+    });
+```
+
+Daarna heb ik weer een `for of` loop gedaan die voor elk land alle categorien in een nieuw object zet. In het nieuwe object `categorie` komt de naam van de categorie en het aantal objecten te staan. Die voeg ik toe aan de lege array.
+```
+data.forEach(function (continent) {
+        for (let country of continent.values) {
+            let listOfCategories = [];
+            for (let items of country.values) {
+                let category = { category: items.category, objects: items.objects };
+                listOfCategories.push(category);
+            }
+        }
+    });
+```
+
+Als het over alle waarden gegaan is, wordt er een nieuwe key "categories" aangemaakt voor elk land en wordt de array daaraan toegevoegd.
+```
+data.forEach(function (continent) {
+        for (let country of continent.values) {
+            let listOfCategories = [];
+            for (let items of country.values) {
+                let category = { category: items.category, objects: items.objects };
+                listOfCategories.push(category);
+            }
+            country.categories = listOfCategories;
+        }
+    });
+```
+
+Dit heb ik ook gedaan voor elk continent, maar dan op een andere manier. Eerst heb ik, net zoals bij de landen, de `forEach` methode gebruikt.
+```
+data.forEach(function (continent) {
+    });
+```
+
+Daarna heb ik een `for of` loop gedaan.
+```
+data.forEach(function (continent) {
+        for (let country of continent.values) {
+        }
+    });
+```
+
+Hiermee kreeg ik alle landen. Daarna ben ik over alle waarden van elk land gegaan, weer met een `for of` loop.
+```
+data.forEach(function (continent) {
+        for (let country of continent.values) {
+            for (let category of country.categories) {
+            }
+        }
+    });
+```
+
+Hiermee kon ik elke categorie krijgen. Om de categorieen ook in elk continent te krijgen, moest ik alle categorieen bij elkaar zetten. Dit heb ik gedaan door weer een lege array te maken waar alle categorieen in komen te zitten. Om de categorieen in de lege array te zetten heb ik elke categorie in de lege array gepusht.
+```
+data.forEach(function (continent) {
+        let categories = [];
+        for (let country of continent.values) {
+            for (let category of country.categories) {
+                categories.push(category);
+            }
+        }
+    });
+```
+
+In de array "categories" staan nu alle categorieen. Maar omdat er bij meerdere categorieen zijn die vaker dan 1 keer voorkomen, wil ik die groeperen zodat ik later het aantal objecten per categorie kan berekenen. Dit heb ik gedaan met weer de d3.nest() methode. De key is de naam van de categorie, zodat het de categorie met dezelfde naam groepeert. Dit doet het voor elk continent.
+```
+categories = d3.nest()
+            .key(function (d) {
+                return d.category;
+            })
+            .entries(categories);
+```
+
+Daarna maak ik een nieuwe key "categories" aan voor elk continent en voeg de array toe.
+```
+continent.categories = categories;
+```
+
+Uiteindelijk is dit de complete code voor het groeperen van de categorieen per continent:
+```
+data.forEach(function (continent) {
+        let categories = [];
+        for (let country of continent.values) {
+            for (let category of country.categories) {
+                categories.push(category);
+            }
+        }
+
+        categories = d3.nest()
+            .key(function (d) {
+                return d.category;
+            })
+            .entries(categories);
+
+        continent.categories = categories;
+    });
+```
+
+Na alles gegroepeert te hebben, return ik de getransformeerde data. Uiteindelijk is dit de complete groepeer-functie:
+```
+function groupData(data) {
+    data = d3.nest()
+        // groepeer per continent
+        .key(function (d) {
+            return d.continent; 
+        })
+        // groepeer per land
+        .key(function (d) {
+            return d.country;
+        })
+        .entries(data);
+
+    // groepeer categorieen per land
+    data.forEach(function (continent) {
+        for (let country of continent.values) {
+            let listOfCategories = [];
+            for (let items of country.values) {
+                let category = { category: items.category, objects: items.objects };
+                listOfCategories.push(category);
+            }
+            country.categories = listOfCategories;
+        }
+    });
+
+    // groepeer categorieen per continent
+    data.forEach(function (continent) {
+        let categories = [];
+        for (let country of continent.values) {
+            for (let category of country.categories) {
+                categories.push(category);
+            }
+        }
+
+        categories = d3.nest()
+            .key(function (d) {
+                return d.category;
+            })
+            .entries(categories);
+
+        continent.categories = categories;
+    });
+
+    return data;
+}
+```
+
+### Berekeningen maken
