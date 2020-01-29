@@ -246,12 +246,16 @@ function groupData(data) {
 
 Om te kunnen visualiseren hoeveel objecten er in elke categorie zit, moest ik berekenen hoeveel objecten er waren. Hiervoor heb ik een calculateData-functie gemaakt.
 
+#### Totaal aantal landen per continent
+
 Eerst ben ik makkelijk begonnen. Ik wilde eerst het aantal landen per continent hebben, omdat het aantal landen per continent behoorlijk verschilt. Ik heb de `forEach` methode gebruikt om elk continent het aantal landen te berekenen. Ik heb een nieuwe key "countries" aangemaakt en omdat ik alle landen al had gegroepeerd kon ik de lengte van de array pakken en die als waarde meegeven.
 ```
  data.forEach(function (continent) {
         continent.countries = continent.values.length;
     });
 ```
+
+#### Totaal objecten per land
 
 Toen wilde ik weten hoeveel objecten er in elk land zijn gevonden. Dit heb ik weer gedaan met `forEach`.
 ```
@@ -293,3 +297,5 @@ data.forEach(function (continent) {
         }
     });
 ```
+
+#### Totaal objecten per continent
