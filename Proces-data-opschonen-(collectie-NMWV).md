@@ -194,6 +194,8 @@ data.forEach(function (continent) {
     });
 ```
 
+#### Complete functie 
+
 Na alles gegroepeert te hebben, return ik de getransformeerde data. Uiteindelijk is dit de complete groepeer-functie:
 ```
 function groupData(data) {
