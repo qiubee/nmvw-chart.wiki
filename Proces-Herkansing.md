@@ -79,10 +79,75 @@ svg.selectAll("circles")
         .attr("stroke", "black");
 ```
 
-De grafiek kwam er zo uit:
+Dit heb ik allemaal in de functie *plotData* gezet en ziet er nu zo uit:
+```
+function plotData(data) {
+    const height = 400;
+    const width = 600;
+    const margin = {top: 50, left: 50};
+    const max = d3.max(data.map(function (d) { return d.objects;}));
+
+    const svg = d3
+        .select("div")
+        .append("svg")
+        .attr("height", height + margin.top)
+        .attr("width", width + margin.left)
+        .append("g")
+        .attr("transform", "translate(" + margin.left + ",0)");
+
+    const x = d3.scaleLinear()
+        .domain([0, (max + (max / 100 * 10))])
+        .range([0, width]);
+
+    const y = d3.scaleBand()
+        .range([0, height])
+        .domain(data.map(function(d) { return d.key; }))
+        .padding(1);
+    
+    svg.append("g")
+        .attr("transform", "translate(0," + height + ")")
+        .call(d3.axisBottom(x))
+        .selectAll("text")
+            .attr("transform", "translate(-10, 2) rotate(-45)")
+            .style("text-anchor", "end");
+
+    svg.append("g")
+        .call(d3.axisLeft(y));
+    
+    // lijnen toevoegen
+    svg.selectAll()
+        .data(data)
+        .enter()
+        .append("line")
+        .attr("x1", function(d) { return x(d.objects); })
+        .attr("x2", x(0))
+        .attr("y1", function(d) { return y(d.key); })
+        .attr("y2", function(d) { return y(d.key); })
+        .attr("stroke", "black");
+
+    // cirkels toevoegen
+    svg.selectAll("circles")
+        .data(data)
+        .enter()
+        .append("circle")
+        .attr("cx", function(d) { return x(d.objects); })
+        .attr("cy", function(d) { return y(d.key); })
+        .attr("r", 3.5)
+        .attr("stroke", "black");
+
+}
+```
+
+De grafiek kwam er zo uit te zien:
 ![Website met eerste statische visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/static-lollipop-chart.png)
 
-Alleen het totaal objecten per continent werd met elkaar vergeleken, terwijl ik de categorieen van een continent wilde laten zien.
+Alleen het totaal objecten per continent werd met elkaar vergeleken, terwijl ik de categorieën van een continent wilde laten zien. Ik heb daarom de data verandert, zodat het alleen de categorieen krijgt. Dit heb ik bovenaan de functie toegevoegd:
+```
+data = data[0].categories;
+```
+
+Toen waren de continenten weg en werden de categorieën getoond:
+![Website met tweede statische visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/static-lollipop-chart%20(2).png)
 
 ## Interactie
 
