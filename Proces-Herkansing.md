@@ -76,3 +76,5 @@ svg.selectAll("circles")
         .attr("r", 3.5)
         .attr("stroke", "black");
 ```
+
+## Interactie
