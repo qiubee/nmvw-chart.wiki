@@ -6,6 +6,8 @@ Toen heb ik het data-ophaal-patroon gemaakt. Hoe ik dit heb gedaan is te zien in
 
 Daarna ben ik de visualisatie gaan maken. Dit heb ik gedaan door het voorbeeld van een lollipop-chart te gebruiken: https://www.d3-graph-gallery.com/graph/lollipop_horizontal.html.
 
+## Visualiseren
+
 Ik heb eerste de variabelen aangemaakt van het svg, x-as en y-as:
 ```
 const svg = d3
