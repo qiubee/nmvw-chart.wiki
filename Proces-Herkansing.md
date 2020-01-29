@@ -149,6 +149,8 @@ data = data[0].categories;
 Toen waren de continenten weg en werden de categorieën getoond:
 ![Website met tweede statische visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/static-lollipop-chart%20(2).png)
 
+Ik wilde eigenlijk alle continenten laten zien, en ik wist dat het mogelijk was om met een dropdown menu de data te filteren door dit voorbeeld: https://vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138. Ik ben dus daarna interactie gaan toevoegen, zodat alle continenten te zien waren. Hoe ik dat heb gedaan en hoe ik de visualisatie compleet heb gemaakt is te zien in [**Interactie**](https://github.com/qiubee/functional-programming/wiki/Proces-Herkansing/#interactie).
+
 ## Interactie
 
 Toen ik de visualisatie had gemaakt had ik alleen
