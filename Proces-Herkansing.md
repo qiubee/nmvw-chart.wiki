@@ -210,7 +210,7 @@ select.selectAll("option")
 ```
 
 Dit werkte wel en kreeg uiteindelijk dit te zien in de browser:
-![Website met eerste interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart.png)
+![Website met eerste interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart.png)
 
 Het probleem alleen was dat het nog niet interactief was. Als je op een ander continent klikte gebeurde er niks. Daarom keek ik weer in het voorbeeld en zag dat er een onchange eventListener was op het `<select>` element die een functie activeerde als er een andere waarde werd gekozen. Ik heb daarom een nieuwe functie *updateChart* toegevoegt die ik nog moet schrijven:
 ```
@@ -309,10 +309,10 @@ const svg = d3
 Ik kan dus in de *plotChart* de functie *updateChart* neerzetten en de hoogte en breedte meegeven. Toen ik dat had gedaan werkte het, maar alleen als je een continent selecteerd uit de dropdown. Als je een ander continent selecteerde, zagen de grafieken er zo uit:
 
 #### *Azië*
-![Website met tweede interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(2).png)
+![Website met tweede interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(2).png)
 
 #### *Oceanië*
-![Website met tweede interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(2.1).png)
+![Website met tweede interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(2.1).png)
 
 Het is duidelijk te zien dat de waarden van de x-as niet meeschalen. Dit komt omdat ik bij de x-as de `domain()` een vaste waarde heb gegeven. Om de maximale waarde te berekenen heb ik `d3.max` gebruikt. Daarbij moest ik de hoogste waarde van de objecten meegeven. Dit heb ik gedaan met `selectedData.map()`. In de variabele `selectedData` zitten alle categorieen opgeslagen met daarbij de objecten. Om de objecten mee te geven heb ik de objecten meegegeven aan de functie. Uiteindelijk heb ik da maximale waarde in een eigen variabele gezet en meegegeven aan de `domain()`. Dit is de code:
 ```
@@ -335,19 +335,19 @@ const x = d3.scaleLinear()
 
 **Nu werkte het wel!!:**
 #### *Azië*
-![Website met derde interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(3).png)
+![Website met derde interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(3).png)
 
 #### *Oceanië*
-![Website met derde interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(3.1).png)
+![Website met derde interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(3.1).png)
 
 Daarna moest het nog werken als de grafiek de eerste keer werd ingeladen. Om dat te doen zag ik in het voorbeeld door de variabele waar `this.value` in zat te checken of `this` bestaat. met `? :` kun je kijken of een waarde die je geeft `true` of `false` is. Als het `true` is geeft het de waarde terug achter `?`, maar als het `false` is geeft het de waarde terug achter `:`. Dit heb ik gebruikt met `this`. Als `this` bestaat geef dan de waarde van het dropdown menu, maar als het `false` is, dus als er nog niets is geselecteerd, dan geeft het `"Azië"` terug. Zo moet het bij de eerste keer uitvoeren *Azië* meegeven. En dit werkte gelukkig :smile:.
 
 Als laatst heb ik de labels toegevoegt naast de assen d.m.v. `text()` en transform. De y-as heb ik als label *Categorie* gegeven en de x-as heb ik als label *Aantal objecten* gegeven:
-![Website met vierde interactieve visualisatie (labels toegevoegd)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(4).png)
+![Website met vierde interactieve visualisatie (labels toegevoegd)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(4).png)
 
 ## Puntjes op de i
 
 Nu ik de visualisatie heb, ben ik de visualisatie gaan stijlen en heb ik transities toegevoegd. De uiteindelijke interactieve visualisatie ziet er nu zo uit:
-![Website met uiteindelijke interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(result).png)
+![Website met uiteindelijke interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(result).png)
 
 En voor een live demo klik **[hier](https://qiubee.github.io/functional-programming/)**.
