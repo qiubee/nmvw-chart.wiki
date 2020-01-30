@@ -19,3 +19,4 @@
 
 **[Hoe werkt D3?](https://github.com/qiubee/functional-programming/wiki/Hoe-werkt-D3%3F)**
 
+**[Enter, Update, Exit-patroon]()**
