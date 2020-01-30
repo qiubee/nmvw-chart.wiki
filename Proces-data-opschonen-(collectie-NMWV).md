@@ -25,8 +25,8 @@ Daarna wil ik de data transformeren, zodat ik alleen de data heb die ik wil gebr
 De eerste functie die het aanroept is de filterData functie. Deze functie maakt een nieuw object van de data die als parameter meegegeven wordt. Het kijkt of er in de data het volgende in de data voorkomt:
  * Naam van continent
  * Naam van land
- * coordinaten
- * categorie
+ * Coördinaten
+ * Categorie
  * Aantal objecten
 
 Dit doe ik door de `hasOwnProperty` methode te gebruiken. Die kijkt of er een meegegeven naam voorkomt in het object. Dit is een voorbeeld of er een continent in de data voorkomt: 
