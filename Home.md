@@ -21,4 +21,4 @@ Dit is de wiki van functional programming. Hierin staat het proces van het ontwi
 
 * **[Hoe werkt D3?](https://github.com/qiubee/functional-programming/wiki/Hoe-werkt-D3%3F)**
 
-* **[Enter, Update, Exit-patroon]()**
+* **[Enter, Update, Exit-patroon](https://github.com/qiubee/functional-programming/wiki/Enter,-Update,-Exit-patroon)**
