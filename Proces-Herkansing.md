@@ -10,7 +10,9 @@ Voor de interactie heb ik dit voorbeeld gebruikt: https://vizhub.com/Razpudding/
 
 ## Visualiseren
 
-Ik heb eerste de variabelen aangemaakt van het svg, x-as en y-as:
+Ik heb eerste de variabelen aangemaakt van het svg, x-as en y-as. Ik heb in de html al een `div` staan en daar wil ik de visualisatie in zetten. Voor de x-as wil ik het aantal objecten (hoeveelheid) laten zien dus heb ik `scaleLinear` gebruikt. Die gebruikt een lineare schaal en dat betekent dat het vanaf 0 gaat tot aan het gegeven eindaantal. Het berekend ook intervals tussen nul en het gegeven eindaantal.
+
+Voor de y-as heb ik `scaleBand` gebruikt. Hiermee kun je elke categorie meegeven en het geeft het de ruimtes mee (padding) tussen elke categorie als het geplaatst wordt op de y-as.
 ```
 const svg = d3
         .select("div")
@@ -27,21 +29,22 @@ const y = d3.scaleBand()
 
 ```
 
-Daarna ben ik de data gaan veranderen in de data die ik heb:
+Daarna ben ik voor de y-as de data gaan veranderen in de data die ik heb:
 ```
 const y = d3.scaleBand()
         .range([0, 700])
         .domain(data.map(function(d) { return d.key; }))
         .padding(1);
 ```
-Ook heb ik variabelen toegevoegt zoals de breedte, de hoogte en marges:
+
+Ook heb ik variabelen toegevoegt zoals de breedte, de hoogte en marges. Dit zodat ik een vaste hoogte en breedte heb van de visualisatie. Met marges kan ik de ruimte in de visualisatie creëren en zorgt het ervoor dat de grafiek niet afgesneden wordt.
 ```
 const height = 400;
 const width = 600;
 const margin = {top: 50, left: 50};
 ```
 
-Dit zodat de grafiek niet afgesneden wordt. Daarna ben ik de assen gaan toevoegen:
+Daarna ben ik de assen gaan toevoegen. Voor elke as heb ik een groep aangemaakt, zodat ik het later kan makkelijker kan selecteren. Voor de x-as roteer ik de getallen 45 graden zodat het makkelijker is om te lezen.
 ```
 svg.append("g")
         .attr("transform", "translate(0," + height + ")")
@@ -54,7 +57,7 @@ svg.append("g")
         .call(d3.axisLeft(y));
 ```
 
-Daarna ben ik de lijnen gaan toevoegen:
+Daarna ben ik de lijnen gaan toevoegen. Om een lijn te maken heb je 4 coordinaten nodig, elk voor iedere hoek.
 ```
 svg.selectAll()
         .data(data)
@@ -67,7 +70,7 @@ svg.selectAll()
         .attr("stroke", "black");
 ```
 
-Als laatst ben ik de cirkels gaan toevoegen:
+Als laatst ben ik de cirkels gaan toevoegen. De positie is een x en y as zijn berekend met de `scaleLinear` en `scaleBand` variabelen.
 ```
 svg.selectAll("circles")
         .data(data)
