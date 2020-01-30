@@ -335,7 +335,19 @@ const x = d3.scaleLinear()
 
 **Nu werkte het wel!!:**
 #### *Azië*
-![Website met tweede interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(3).png)
+![Website met derde interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(3).png)
 
 #### *Oceanië*
-![Website met tweede interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(3.1).png)
+![Website met derde interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(3.1).png)
+
+Daarna moest het nog werken als de grafiek de eerste keer werd ingeladen. Om dat te doen zag ik in het voorbeeld door de variabele waar `this.value` in zat te checken of `this` bestaat. met `? :` kun je kijken of een waarde die je geeft `true` of `false` is. Als het `true` is geeft het de waarde terug achter `?`, maar als het `false` is geeft het de waarde terug achter `:`. Dit heb ik gebruikt met `this`. Als `this` bestaat geef dan de waarde van het dropdown menu, maar als het `false` is, dus als er nog niets is geselecteerd, dan geeft het `"Azië"` terug. Zo moet het bij de eerste keer uitvoeren *Azië* meegeven. En dit werkte gelukkig :smile:.
+
+Als laatst heb ik de labels toegevoegt naast de assen d.m.v. `text()` en transform. De y-as heb ik als label *Categorie* gegeven en de x-as heb ik als label *Aantal objecten* gegeven:
+![Website met vierde interactieve visualisatie (labels toegevoegd)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(4).png)
+
+## Puntjes op de i
+
+Nu ik de visualisatie heb, ben ik de visualisatie gaan stijlen en heb ik transities toegevoegd. De uiteindelijke interactieve visualisatie ziet er nu zo uit:
+![Website met uiteindelijke interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(result).png)
+
+En voor een live demo klik **[hier](https://qiubee.github.io/functional-programming/)**.
