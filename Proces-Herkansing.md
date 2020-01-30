@@ -10,7 +10,7 @@ Voor de interactie heb ik dit voorbeeld gebruikt: https://vizhub.com/Razpudding/
 
 ## Visualiseren
 
-Ik heb eerste de variabelen aangemaakt van het svg, x-as en y-as. Ik heb in de html al een `div` staan en daar wil ik de visualisatie in zetten. Voor de x-as wil ik het aantal objecten (hoeveelheid) laten zien dus heb ik `scaleLinear` gebruikt. Die gebruikt een lineare schaal en dat betekent dat het vanaf 0 gaat tot aan het gegeven eindaantal. Het berekend ook intervals tussen nul en het gegeven eindaantal.
+Ik heb eerste de variabelen aangemaakt van het svg, x-as en y-as. Ik heb in de html al een `<div>` staan en daar wil ik de visualisatie in zetten. Voor de x-as wil ik het aantal objecten (hoeveelheid) laten zien dus heb ik `scaleLinear` gebruikt. Die gebruikt een lineare schaal en dat betekent dat het vanaf 0 gaat tot aan het gegeven eindaantal. Het berekend ook intervals tussen nul en het gegeven eindaantal.
 
 Voor de y-as heb ik `scaleBand` gebruikt. Hiermee kun je elke categorie meegeven en het geeft het de ruimtes mee (padding) tussen elke categorie als het geplaatst wordt op de y-as.
 ```
@@ -156,4 +156,70 @@ Ik wilde eigenlijk alle continenten laten zien, en ik wist dat het mogelijk was 
 
 ## Interactie
 
-Toen ik de visualisatie had gemaakt had ik alleen nog een statische visualisatie van het continent Azië (de tweede statische visualisatie).
+Toen ik de visualisatie had gemaakt had ik alleen nog een statische visualisatie van het continent Azië (de tweede statische visualisatie). Toen ik keek in het [voorbeeld](https://vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138) zag ik dat er een formulier was aangemaakt met daarin de opties de keys van de data. Ik heb daarom een functie *addForm* gemaakt die een formulier toevoegt. De functie geef ik de data mee, zodat ik de namen van de continenten kan toevoegen. Ik heb eerst een formulier aangemaakt in de `<div>` en een label toegevoegt:
+
+```
+const form = d3.select("div")
+        .append("form");
+
+    form.append("label")
+        .attr("for", "select-continent")
+        .text("Kies een werelddeel");
+```
+
+Daarna ben ik `<select>` gaan toevoegen, zodat ik een dropdown menu krijg. En er moest ook nog `<option>` bij, anders werkte het niet:
+```
+const select = form.append("select")
+        .attr("name", "continents")
+        .attr("id", "select-continent");
+
+select.selectAll("option")
+        .data(data)
+        .enter()
+        .append("option")
+        .attr("value", function (d) {
+            return d;
+        })
+        .text(function (d) {
+            return d;
+        });
+```
+
+Toen ik keek in de browser waren de namen niet juist. Ik zag telkens [object Object] voor elke optie. Ik heb daarom gekeken hoe dat kwam en zag dat ik de namen van de continenten uit de data moest halen. Ik heb daarom de `map()` functie uitgevoerd op de data en de namen teruggegeven uit de functie en meegegeven aan een nieuwe variabele `values`:
+```
+const values = data.map(function (d) {
+        return d.key;
+    });
+```
+
+Deze variabele heb ik meegegeven als data bij de opties:
+```
+select.selectAll("option")
+        .data(values)
+        .enter()
+        .append("option")
+        .attr("value", function (d) {
+            return d;
+        })
+        .text(function (d) {
+            return d;
+        });
+```
+
+Dit werkte wel en kreeg uiteindelijk dit te zien in de browser:
+![Website met eerste interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart(1).png)
+
+Het probleem alleen was dat het nog niet interactief was. Als je op een ander continent klikte gebeurde er niks. Daarom keek ik weer in het voorbeeld en zag dat er een onchange eventListener was op het `<select>` element die een functie activeerde als er een andere waarde werd gekozen. Ik heb daarom een nieuwe functie *updateChart* toegevoegt die ik nog moet schrijven:
+```
+const select = form.append("select")
+        .attr("name", "continents")
+        .attr("id", "select-continent")
+        .on("change", function (d) {
+            updateChart.call(this, data, d);
+        });
+```
+
+Hier wordt met `.on("change")` een functie aangeroepen. Omdat ik wil weten welk element is geselecteed, moet ik `this` meegeven aan de functie die wordt aangeroepen. Door na de functie `.call` te gebruiken, kan ik `this` meegeven aan de functie.
+
+Daarna ben ik
+
