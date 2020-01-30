@@ -156,7 +156,10 @@ Ik wilde eigenlijk alle continenten laten zien, en ik wist dat het mogelijk was 
 
 ## Interactie
 
-Toen ik de visualisatie had gemaakt had ik alleen nog een statische visualisatie van het continent Azië (de tweede statische visualisatie). Toen ik keek in het [voorbeeld](https://vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138) zag ik dat er een formulier was aangemaakt met daarin de opties de keys van de data. Ik heb daarom een functie *addForm* gemaakt die een formulier toevoegt. De functie geef ik de data mee, zodat ik de namen van de continenten kan toevoegen. Ik heb eerst een formulier aangemaakt in de `<div>` en een label toegevoegt:
+Toen ik de visualisatie had gemaakt had ik alleen nog een statische visualisatie van het continent Azië (de tweede statische visualisatie). Toen ik keek in het [voorbeeld](https://vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138) zag ik dat er een formulier was aangemaakt met daarin de opties de keys van de data. Ik heb daarom een functie *addForm* gemaakt die een formulier toevoegt. De functie geef ik de data mee, zodat ik de namen van de continenten kan toevoegen. 
+
+### `addForm()` functie
+Ik heb eerst een formulier aangemaakt in de `<div>` en een label toegevoegt:
 
 ```
 const form = d3.select("div")
@@ -207,7 +210,7 @@ select.selectAll("option")
 ```
 
 Dit werkte wel en kreeg uiteindelijk dit te zien in de browser:
-![Website met eerste interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart(1).png)
+![Website met eerste interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart.png)
 
 Het probleem alleen was dat het nog niet interactief was. Als je op een ander continent klikte gebeurde er niks. Daarom keek ik weer in het voorbeeld en zag dat er een onchange eventListener was op het `<select>` element die een functie activeerde als er een andere waarde werd gekozen. Ik heb daarom een nieuwe functie *updateChart* toegevoegt die ik nog moet schrijven:
 ```
@@ -219,7 +222,120 @@ const select = form.append("select")
         });
 ```
 
-Hier wordt met `.on("change")` een functie aangeroepen. Omdat ik wil weten welk element is geselecteed, moet ik `this` meegeven aan de functie die wordt aangeroepen. Door na de functie `.call` te gebruiken, kan ik `this` meegeven aan de functie.
+Hier wordt met `.on("change")` een functie aangeroepen. Omdat ik wil weten welk element is geselecteed, moet ik `this` meegeven aan de functie die wordt aangeroepen. Door na de functie `.call` te gebruiken, kan ik `this` meegeven aan de functie. Daarna ben ik de *updateChart* functie gaan schrijven.
 
-Daarna ben ik
+### `updateChart()` functie
+Ik heb de code in de *plotChart()* functie gekopieert en in de updateChart neergezet. Toen ik de functie uitvoerde voegde het dezelfde grafiek toe. Dat wilde ik niet. Ik heb daarom de `svg` variabele gewijzigd en heb `d3.select()` gebruikt om de al bestaande svg te selecteren:
+```
+const svg = d3.select("div svg g");
+```
 
+Ik heb daarna gekeken of ik het geselecteerde continent kon krijgen. Eerst heb ik gekeken of `this` de juiste waarde geeft. Ik heb het gelogt en daar kwam `<select>` uit. Toen ik naar het voorbeeld keek zag ik dat de gekozen waarde bewaard wordt in `this.value`. Toen ik dit logde in de console zag ik de juiste naam die geselecteerd was. Ik heb daarom een nieuwe variabele *selected* aangemaakt en daar de waarde ingezet:
+```
+const selected = this.value;
+```
+
+Toen moest ik ook de juiste data filteren als je een continent had geselecteerd. Dit heb ik gedaan door over de data heen te gaan en geloopt over de key die overeen komt met het geselecteerde continent. Als het `true` was dan voegde het de data daarvan toe aan een nieuwe variabele *selectedData*. Dit kan ik later toevoegen aan de grafiek. De code ziet er zo uit:
+```
+let selectedData;
+data.map(function (d) {
+    if (selected === d.key) {
+        selectedData = d.categories;
+        return;
+    }
+});
+```
+
+Toen ben ik gaan kijken hoe je de lijnen en cirkels kunt updaten. Ik heb naar het voorbeeld gekeken en zag dat er `join()` was gebruikt. Toen ik dit opzocht zag ik dat het `enter`, `update` en `exit` tegelijkertijd uitvoert. Ik heb daarom dit gebruikt en het zo gewijzigd dat het voor de lollipop chart werkt. Na steeds te proberen is dit het `enter`-`update`-`exit`-patroon geworden:
+```
+svg.selectAll(".line")
+        .data(selectedData)
+        .join(
+            // lijnen toevoegen
+            function (enter) { 
+                enter.append("line")
+                    .attr("class", "line")
+                    .attr("x1", function (d) { return x(d.objects); })
+                    .attr("x2", x(0))
+                    .attr("y1", function (d) { return y(d.key); })
+                    .attr("y2", function (d) { return y(d.key); });
+        },  // positie en lengte updaten
+            function (update) {
+                update
+                    .attr("x1", function (d) { return x(d.objects); })
+                    .attr("x2", x(0))
+                    .attr("y1", function (d) { return y(d.key); })
+                    .attr("y2", function (d) { return y(d.key); });
+        },  // lege elementen verwijderen
+            function (exit) { exit.remove(); }
+        );
+
+    svg.selectAll(".circle")
+        .data(selectedData)
+        .join(
+            // cirkels toevoegen
+            function (enter) { 
+                enter.append("circle")
+                    .attr("class", "circle")
+                    .attr("cx", function (d) { return x(d.objects) + 5; })
+                    .attr("cy", function (d) { return y(d.key); })
+                    .attr("r", 4);
+
+        },  // positie updaten
+            function (update) { 
+                update
+                    .attr("cx", function (d) { return x(d.objects) + 2.5; })
+                    .attr("cy", function (d) { return y(d.key); });
+        },  // lege elementen verwijderen
+            function (exit) { exit.remove(); }
+        );
+```
+
+Hierna ben ik code van de plotChart functie stap voor stap gaan verwijderen totdat het niet meer werkte. Uiteindelijk was dit over van de functie:
+```
+const height = 450;
+const width = 600;
+const margin = {top: 70, left: 310};
+
+const svg = d3
+        .select("div")
+        .append("svg")
+        .attr("height", height + margin.top)
+        .attr("width", width + margin.left)
+        .append("g")
+        .attr("transform", "translate(" + margin.left + ",0)");
+```
+
+Ik kan dus in de *plotChart* de functie *updateChart* neerzetten en de hoogte en breedte meegeven. Toen ik dat had gedaan werkte het, maar alleen als je een continent selecteerd uit de dropdown. Als je een ander continent selecteerde, zagen de grafieken er zo uit:
+
+#### *Azië*
+![Website met tweede interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(2).png)
+
+#### *Oceanië*
+![Website met tweede interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(2.1).png)
+
+Het is duidelijk te zien dat de waarden van de x-as niet meeschalen. Dit komt omdat ik bij de x-as de `domain()` een vaste waarde heb gegeven. Om de maximale waarde te berekenen heb ik `d3.max` gebruikt. Daarbij moest ik de hoogste waarde van de objecten meegeven. Dit heb ik gedaan met `selectedData.map()`. In de variabele `selectedData` zitten alle categorieen opgeslagen met daarbij de objecten. Om de objecten mee te geven heb ik de objecten meegegeven aan de functie. Uiteindelijk heb ik da maximale waarde in een eigen variabele gezet en meegegeven aan de `domain()`. Dit is de code:
+```
+const max = d3.max(selectedData.map(function (d) { return d.objects; }));
+```
+
+De x-variabele ziet er nu zo uit:
+```
+const x = d3.scaleLinear()
+        .domain([0, max])
+        .range([0, width]);
+```
+
+Toen zag ik dat de cirkel werd afgesneden, dus heb ik bij de maximale waarde 10% erbij gedaan. Hopelijk zodat het binnen de grafiek blijft. Dus uiteindelijk is de x-variabele zo:
+```
+const x = d3.scaleLinear()
+        .domain([0, (max + (max / 100 * 10))])
+        .range([0, width]);
+```
+
+**Nu werkte het wel!!:**
+#### *Azië*
+![Website met tweede interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(3).png)
+
+#### *Oceanië*
+![Website met tweede interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/static/images/interactive-lollipop-chart%20(3.1).png)
