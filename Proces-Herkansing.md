@@ -156,10 +156,10 @@ Ik wilde eigenlijk alle continenten laten zien, en ik wist dat het mogelijk was 
 
 ## Interactie
 
-Toen ik de visualisatie had gemaakt had ik alleen nog een statische visualisatie van het continent Azië (de tweede statische visualisatie). Toen ik keek in het [voorbeeld](https://vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138) zag ik dat er een formulier was aangemaakt met daarin de opties de keys van de data. Ik heb daarom een functie *addForm* gemaakt die een formulier toevoegt. De functie geef ik de data mee, zodat ik de namen van de continenten kan toevoegen. 
+Toen ik de visualisatie had gemaakt had ik alleen nog een statische visualisatie van het continent Azië (de tweede statische visualisatie). Toen ik keek in het [voorbeeld](https://vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138) zag ik dat er een formulier was aangemaakt met daarin de opties de keys van de data. Ik heb daarom een functie `addForm()` gemaakt die een formulier toevoegt. De functie geef ik de data mee, zodat ik de namen van de continenten kan toevoegen. 
 
 ### `addForm()` functie
-Ik heb eerst een formulier aangemaakt in de `<div>` en een label toegevoegt:
+Ik heb eerst een formulier aangemaakt in de `<div>` en een label toegevoegd:
 
 ```
 const form = d3.select("div")
@@ -188,7 +188,7 @@ select.selectAll("option")
         });
 ```
 
-Toen ik keek in de browser waren de namen niet juist. Ik zag telkens [object Object] voor elke optie. Ik heb daarom gekeken hoe dat kwam en zag dat ik de namen van de continenten uit de data moest halen. Ik heb daarom de `map()` functie uitgevoerd op de data en de namen teruggegeven uit de functie en meegegeven aan een nieuwe variabele `values`:
+Toen ik keek in de browser waren de namen niet juist. Ik zag telkens **[object Object]** voor elke optie. Ik heb daarom gekeken hoe dat kwam en zag dat ik de namen van de continenten uit de data moest halen. Ik heb daarom de `map()` methode uitgevoerd op de data en de namen teruggegeven uit de functie en meegegeven aan een nieuwe variabele `values`:
 ```
 const values = data.map(function (d) {
         return d.key;
@@ -212,7 +212,7 @@ select.selectAll("option")
 Dit werkte wel en kreeg uiteindelijk dit te zien in de browser:
 ![Website met eerste interactieve visualisatie](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart.png)
 
-Het probleem alleen was dat het nog niet interactief was. Als je op een ander continent klikte gebeurde er niks. Daarom keek ik weer in het voorbeeld en zag dat er een onchange eventListener was op het `<select>` element die een functie activeerde als er een andere waarde werd gekozen. Ik heb daarom een nieuwe functie *updateChart* toegevoegt die ik nog moet schrijven:
+Het probleem alleen was dat het nog niet interactief was. Als je op een ander continent klikte, gebeurde er niks. Daarom keek ik weer in het voorbeeld en zag dat er een onchange eventListener was op het `<select>` element die een functie activeerde als er een andere waarde werd gekozen. Ik heb daarom een nieuwe functie `updateChart()` toegevoegd die ik nog moet schrijven:
 ```
 const select = form.append("select")
         .attr("name", "continents")
@@ -222,20 +222,20 @@ const select = form.append("select")
         });
 ```
 
-Hier wordt met `.on("change")` een functie aangeroepen. Omdat ik wil weten welk element is geselecteed, moet ik `this` meegeven aan de functie die wordt aangeroepen. Door na de functie `.call` te gebruiken, kan ik `this` meegeven aan de functie. Daarna ben ik de *updateChart* functie gaan schrijven.
+Hier wordt met `.on("change")` een functie aangeroepen. Omdat ik wil weten welk element is geselecteerd, moet ik `this` meegeven aan de functie die wordt aangeroepen. Door na de functie `.call` te gebruiken, kan ik `this` meegeven aan de functie. Daarna ben ik de `updateChart()` functie gaan schrijven.
 
 ### `updateChart()` functie
-Ik heb de code in de *plotChart()* functie gekopieert en in de updateChart neergezet. Toen ik de functie uitvoerde voegde het dezelfde grafiek toe. Dat wilde ik niet. Ik heb daarom de `svg` variabele gewijzigd en heb `d3.select()` gebruikt om de al bestaande svg te selecteren:
+Ik heb de code in de `plotChart()` functie gekopieert en in de `updateChart()` functie neergezet. Toen ik de functie uitvoerde voegde het dezelfde grafiek toe. Dat wilde ik niet. Ik heb daarom de `svg` variabele gewijzigd en heb `d3.select()` gebruikt om de al bestaande svg te selecteren:
 ```
 const svg = d3.select("div svg g");
 ```
 
-Ik heb daarna gekeken of ik het geselecteerde continent kon krijgen. Eerst heb ik gekeken of `this` de juiste waarde geeft. Ik heb het gelogt en daar kwam `<select>` uit. Toen ik naar het voorbeeld keek zag ik dat de gekozen waarde bewaard wordt in `this.value`. Toen ik dit logde in de console zag ik de juiste naam die geselecteerd was. Ik heb daarom een nieuwe variabele *selected* aangemaakt en daar de waarde ingezet:
+Ik heb daarna gekeken of ik het geselecteerde continent kon krijgen. Eerst heb ik gekeken of `this` de juiste waarde geeft. Ik heb het gelogt en daar kwam `<select>` uit. Toen ik naar het voorbeeld keek, zag ik dat de gekozen waarde bewaard werd in `this.value`. Toen ik dit logde in de console zag ik de juiste naam van het continent die geselecteerd was. Ik heb daarom een nieuwe variabele `selected` aangemaakt en daar de waarde ingezet:
 ```
 const selected = this.value;
 ```
 
-Toen moest ik ook de juiste data filteren als je een continent had geselecteerd. Dit heb ik gedaan door over de data heen te gaan en geloopt over de key die overeen komt met het geselecteerde continent. Als het `true` was dan voegde het de data daarvan toe aan een nieuwe variabele *selectedData*. Dit kan ik later toevoegen aan de grafiek. De code ziet er zo uit:
+Toen moest ik ook de juiste data filteren als je een continent had geselecteerd. Dit heb ik gedaan door over de data heen te gaan en geloopt over de key die overeen kwam met het geselecteerde continent. Als het `true` was dan voegde het de data daarvan toe aan een nieuwe variabele `selectedData`. Dit kan ik later toevoegen aan de grafiek. De code ziet er zo uit:
 ```
 let selectedData;
 data.map(function (d) {
