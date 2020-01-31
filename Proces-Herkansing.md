@@ -246,7 +246,7 @@ data.map(function (d) {
 });
 ```
 
-Toen ben ik gaan kijken hoe je de lijnen en cirkels kunt updaten. Ik heb naar het voorbeeld gekeken en zag dat er `join()` was gebruikt. Toen ik dit opzocht zag ik dat het `enter`, `update` en `exit` tegelijkertijd uitvoert. Ik heb daarom dit gebruikt en het zo gewijzigd dat het voor de lollipop chart werkt. Na steeds te proberen is dit het `enter`-`update`-`exit`-patroon geworden:
+Toen ben ik gaan kijken hoe je de lijnen en cirkels kunt updaten. Ik heb naar het voorbeeld gekeken en zag dat er `join()` was gebruikt. Toen ik dit opzocht zag ik dat het kijkt of het `enter`, `update` of `exit` moet uitvoeren. Als de array van `update` en `exit` leeg zijn, voert het de `enter` uit. Anders kijkt het of er data leeg is en voert het `exit` uit en wordt het element verwijdert. Met `update` blijft de positie hetzelfde maar wordt de waarde verandert en rekent het de nieuwe waarde uit. Met `join()` worden er gekeken naar alle *states* en voert het de functie uit die erbij hoort. Ik heb daarom dit gebruikt en het zo gewijzigd dat het voor de lollipop chart werkt. Na steeds te proberen is dit het `enter`-`update`-`exit`-patroon geworden:
 ```
 svg.selectAll(".line")
         .data(selectedData)
@@ -291,7 +291,7 @@ svg.selectAll(".line")
         );
 ```
 
-Hierna ben ik code van de plotChart functie stap voor stap gaan verwijderen totdat het niet meer werkte. Uiteindelijk was dit over van de functie:
+Hierna ben ik code van de `plotChart()` functie stap voor stap gaan verwijderen totdat het niet meer werkte. Uiteindelijk was dit over van de functie:
 ```
 const height = 450;
 const width = 600;
@@ -306,7 +306,7 @@ const svg = d3
         .attr("transform", "translate(" + margin.left + ",0)");
 ```
 
-Ik kan dus in de *plotChart* de functie *updateChart* neerzetten en de hoogte en breedte meegeven. Toen ik dat had gedaan werkte het, maar alleen als je een continent selecteerd uit de dropdown. Als je een ander continent selecteerde, zagen de grafieken er zo uit:
+Ik kan dus in de `plotChart()` de functie `updateChart()` neerzetten en de hoogte en breedte meegeven. Toen ik dat had gedaan werkte het, maar alleen als je een continent selecteerd uit de dropdown. Als je een ander continent selecteerde, zagen de grafieken er zo uit:
 
 #### *Azië*
 ![Website met tweede interactieve visualisatie (Azië)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(2).png)
@@ -314,7 +314,7 @@ Ik kan dus in de *plotChart* de functie *updateChart* neerzetten en de hoogte en
 #### *Oceanië*
 ![Website met tweede interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(2.1).png)
 
-Het is duidelijk te zien dat de waarden van de x-as niet meeschalen. Dit komt omdat ik bij de x-as de `domain()` een vaste waarde heb gegeven. Om de maximale waarde te berekenen heb ik `d3.max` gebruikt. Daarbij moest ik de hoogste waarde van de objecten meegeven. Dit heb ik gedaan met `selectedData.map()`. In de variabele `selectedData` zitten alle categorieen opgeslagen met daarbij de objecten. Om de objecten mee te geven heb ik de objecten meegegeven aan de functie. Uiteindelijk heb ik da maximale waarde in een eigen variabele gezet en meegegeven aan de `domain()`. Dit is de code:
+Het is duidelijk te zien dat de waarden van de x-as niet meeschalen. Dit komt omdat ik bij de x-as de `domain()` een vaste waarde heb gegeven. Om de maximale waarde te berekenen heb ik `d3.max()` gebruikt. Daarbij moest ik de hoogste waarde van de objecten meegeven. Dit heb ik gedaan met `selectedData.map()`. In de variabele `selectedData` zitten alle categorieen opgeslagen met daarbij de objecten. Ik heb daarbij de objecten meegegeven aan de functie. Uiteindelijk heb ik de maximale waarde in een eigen variabele `max` gezet en meegegeven aan de `domain()`. Dit is de code:
 ```
 const max = d3.max(selectedData.map(function (d) { return d.objects; }));
 ```
@@ -340,7 +340,7 @@ const x = d3.scaleLinear()
 #### *Oceanië*
 ![Website met derde interactieve visualisatie (Oceanië)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(3.1).png)
 
-Daarna moest het nog werken als de grafiek de eerste keer werd ingeladen. Om dat te doen zag ik in het voorbeeld door de variabele waar `this.value` in zat te checken of `this` bestaat. met `? :` kun je kijken of een waarde die je geeft `true` of `false` is. Als het `true` is geeft het de waarde terug achter `?`, maar als het `false` is geeft het de waarde terug achter `:`. Dit heb ik gebruikt met `this`. Als `this` bestaat geef dan de waarde van het dropdown menu, maar als het `false` is, dus als er nog niets is geselecteerd, dan geeft het `"Azië"` terug. Zo moet het bij de eerste keer uitvoeren *Azië* meegeven. En dit werkte gelukkig :smile:.
+Daarna moest het nog werken als de grafiek de eerste keer werd ingeladen. Om dat te doen zag ik in het voorbeeld dat je de variabele waar `this.value` in zat kon checken of `this` bestaat. Met `? :` kun je kijken of een waarde die je geeft `true` of `false` is. Als het `true` is geeft het de waarde terug achter `?`, maar als het `false` is geeft het de waarde terug achter `:`. Dit heb ik gebruikt met `this`. Als `this` bestaat geef dan de waarde van het dropdown menu, maar als het `false` is, dus als er nog niets is geselecteerd, dan geef dan de string `"Azië"` terug. Zo moet het bij de eerste keer uitvoeren de data van Azië meegeven. En dit werkte gelukkig :smile:.
 
 Als laatst heb ik de labels toegevoegt naast de assen d.m.v. `text()` en transform. De y-as heb ik als label *Categorie* gegeven en de x-as heb ik als label *Aantal objecten* gegeven:
 ![Website met vierde interactieve visualisatie (labels toegevoegd)](https://github.com/qiubee/functional-programming/blob/master/images/interactive-lollipop-chart%20(4).png)
