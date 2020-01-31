@@ -57,7 +57,7 @@ svg.append("g")
         .call(d3.axisLeft(y));
 ```
 
-Daarna ben ik de lijnen gaan toevoegen. Om een lijn te maken heb je 4 coordinaten nodig, elk voor iedere hoek.
+Daarna ben ik de lijnen gaan toevoegen. Om een lijn te maken heb je 4 coördinaten nodig, elk voor iedere hoek.
 ```
 svg.selectAll()
         .data(data)
