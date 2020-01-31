@@ -4,7 +4,7 @@ Eerst heb ik d3 toegevoegd in html. Het probleem dat het eerst niet in wilde lad
 
 Toen heb ik het data-ophaal-patroon gemaakt. Hoe ik dit heb gedaan is te zien in [Proces data opschonen: collectie NMVW](https://github.com/qiubee/functional-programming/wiki/Proces-data-opschonen-(collectie-NMWV)).
 
-Daarna ben ik de visualisatie gaan maken. Ik ben van visualisatievorm verandert, omdat een kaart met cirkeldiagrammen niet duidelijk de verschillen laat zien. Ik heb gezocht naar visualisatievormen die beter verschillen kan laten zien en met veel data omkan. Ik ben uitgekomen op een lollipop-chart, omdat deze vorm veel data aankan, dat heb ik nodig omdat ik veel categorieen heb, en verschillen kan laten zien. Ik heb de visualisatie gemaakt door het voorbeeld van een lollipop-chart te gebruiken: https://www.d3-graph-gallery.com/graph/lollipop_horizontal.html.
+Daarna ben ik de visualisatie gaan maken. Ik ben van visualisatievorm verandert, omdat een kaart met cirkeldiagrammen niet duidelijk de verschillen laat zien. Ik heb gezocht naar visualisatievormen die beter verschillen kan laten zien en met veel data omkan. Ik ben uitgekomen op een lollipop-chart, omdat deze vorm veel data aankan (dat heb ik nodig omdat ik veel categorieen heb) en verschillen kan laten zien. Ik heb de visualisatie gemaakt door het voorbeeld van een lollipop-chart te gebruiken: https://www.d3-graph-gallery.com/graph/lollipop_horizontal.html.
 
 Voor de interactie heb ik dit voorbeeld gebruikt: https://vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138?edit=files&file=index.js
 
