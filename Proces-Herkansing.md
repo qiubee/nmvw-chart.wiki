@@ -82,7 +82,7 @@ svg.selectAll("circles")
         .attr("stroke", "black");
 ```
 
-Dit heb ik allemaal in de functie *plotData* gezet en ziet er nu zo uit:
+Dit heb ik allemaal in de functie `plotData()` gezet en ziet er nu zo uit:
 ```
 function plotData(data) {
     const height = 400;
@@ -144,7 +144,7 @@ function plotData(data) {
 De grafiek kwam er zo uit te zien:
 ![Website met eerste statische visualisatie](https://github.com/qiubee/functional-programming/blob/master/images/static-lollipop-chart.png)
 
-Alleen het totaal objecten per continent werd met elkaar vergeleken, terwijl ik de categorieën van een continent wilde laten zien. Ik heb daarom de data verandert, zodat het alleen de categorieen krijgt. Dit heb ik bovenaan de functie toegevoegd:
+Alleen het totaal aantal objecten per continent werd met elkaar vergeleken, terwijl ik de categorieën van een continent wilde laten zien. Ik heb daarom de data verandert, zodat het alleen de categorieen krijgt. Daarom heb ik het volgende bovenaan in de functie toegevoegd:
 ```
 data = data[0].categories;
 ```
