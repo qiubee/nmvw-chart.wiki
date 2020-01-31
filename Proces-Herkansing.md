@@ -70,7 +70,7 @@ svg.selectAll()
         .attr("stroke", "black");
 ```
 
-Als laatst ben ik de cirkels gaan toevoegen. De positie is een x en y as zijn berekend met de `scaleLinear` en `scaleBand` variabelen.
+Als laatst ben ik de cirkels gaan toevoegen. De positie is de x en y as van de cirkel en die zijn berekend met de `scaleLinear` en `scaleBand` variabelen.
 ```
 svg.selectAll("circles")
         .data(data)
